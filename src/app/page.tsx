@@ -5,7 +5,7 @@ const Home = () => {
   return (
     <div>
       <h1>Home</h1>
-      <Button>Bootcamp</Button>
+      <Button className="bg-primary">Bootcamp</Button>
     </div>
   )
 }
