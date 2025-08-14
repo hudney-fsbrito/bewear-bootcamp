@@ -58,13 +58,14 @@ const SignUpForm = () => {
   });
 
   async function onSubmit(values: FormValues) {
-    await authClient.signUp.email({
+    const {data, error} = await authClient.signUp.email({
       name: values.name,
       email: values.email,
       password: values.password,
       fetchOptions: {
         onSuccess: () => {
-          router.push("/");
+          toast.success("Conta criada com sucesso!")
+          // router.push("/");
         },
         onError: (error) => {
           if (error.error.code === "USER_ALREADY_EXISTS") {
